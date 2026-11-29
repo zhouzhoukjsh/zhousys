@@ -246,6 +246,7 @@
     // 首屏常写 min-height:100vh / height:100vh，在 iframe 里 vh 就是 iframe 高度，
     // 一旦撑高它会跟着长高，高度永远算不稳。把计算值正好等于一屏的固定成 px。
     function freezeViewport(d, vh) {
+      var hit = 0;
       var nodes = d.body.querySelectorAll('*');
       for (var i = 0; i < nodes.length; i++) {
         var el = nodes[i];
@@ -266,7 +267,46 @@
         if (hitMin) el.style.minHeight = vh + 'px';
         if (hitH) el.style.height = vh + 'px';
         el.setAttribute('data-zs-frozen', '1');
+        hit++;
       }
+      return hit;
+    }
+
+    function raf2(fn) {
+      requestAnimationFrame(function () { requestAnimationFrame(fn); });
+    }
+
+    function applyHeight(d) {
+      var body = d.body;
+      var h = Math.ceil(Math.max(
+        body.getBoundingClientRect().height,
+        body.scrollHeight,
+        body.offsetHeight
+      )) + 1;
+      if (h > 1) frame.style.height = h + 'px';
+    }
+
+    // 把 iframe 设成一屏 → 等两帧让内部真正重排 → 再冻结。
+    // 直接设完就读计算样式会读到旧布局，导致漏冻结、高度失控。
+    function prepareFreeze(d, vh, tries, done) {
+      try {
+        d.documentElement.style.overflow = 'hidden';
+        d.body.style.overflow = 'hidden';
+      } catch (e) { /* 跨域时忽略 */ }
+
+      unfreeze(d);
+      frame.style.height = vh + 'px';
+
+      raf2(function () {
+        var hit = 0;
+        try { hit = freezeViewport(d, vh); } catch (e) { /* 忽略 */ }
+
+        if (hit === 0 && tries < 3) {
+          setTimeout(function () { prepareFreeze(d, vh, tries + 1, done); }, 90);
+          return;
+        }
+        done();
+      });
     }
 
     function measure() {
@@ -274,28 +314,20 @@
       try { d = frame.contentDocument; } catch (e) { return; }
       if (!d || !d.body) return;
 
-      var body = d.body;
       var vh = window.innerHeight;
+
+      if (!frozen) {
+        frozen = true;
+        prepareFreeze(d, vh, 0, function () { applyHeight(d); });
+        return;
+      }
 
       try {
         d.documentElement.style.overflow = 'hidden';
-        body.style.overflow = 'hidden';
+        d.body.style.overflow = 'hidden';
       } catch (e) { /* 跨域时忽略 */ }
 
-      if (!frozen) {
-        unfreeze(d);
-        frame.style.height = vh + 'px';
-        freezeViewport(d, vh);
-        frozen = true;
-      }
-
-      var h = Math.ceil(Math.max(
-        body.getBoundingClientRect().height,
-        body.scrollHeight,
-        body.offsetHeight
-      )) + 1;
-
-      if (h > 1) frame.style.height = h + 'px';
+      applyHeight(d);
     }
 
     // 兜底：页面里「滚动到才显示」的元素靠 IntersectionObserver，
@@ -337,6 +369,19 @@
       [200, 600, 1200, 2200, 3500, 6000].forEach(function (t) {
         setTimeout(measure, t);
       });
+
+      // 最后一道保险：万一这个页面结构特殊、高度还是没量准，
+      // 就放弃「锁定内层滚动」，退回一屏高 + 内部可滚，保证内容一定能看到。
+      setTimeout(function () {
+        try {
+          var over = d.documentElement.scrollHeight - d.documentElement.clientHeight;
+          if (over > 4) {
+            d.documentElement.style.overflow = '';
+            d.body.style.overflow = '';
+            frame.style.height = window.innerHeight + 'px';
+          }
+        } catch (e) { /* 忽略 */ }
+      }, 6500);
     }
 
     function watch() {
@@ -347,26 +392,15 @@
       if (!d || !d.body) return;
 
       frame.style.visibility = 'hidden';
-      frame.style.height = window.innerHeight + 'px';
 
-      setTimeout(function () {
-        try {
-          d.documentElement.style.overflow = 'hidden';
-          d.body.style.overflow = 'hidden';
-        } catch (e) { /* 跨域时忽略 */ }
-
-        if (!frozen) {
-          freezeViewport(d, window.innerHeight);
-          frozen = true;
-        }
-
-        measure();
+      prepareFreeze(d, window.innerHeight, 0, function () {
+        applyHeight(d);
         frame.style.visibility = 'visible';
         bindLate(d);
 
-        setTimeout(function () { forceVisible(d); measure(); }, 800);
-        setTimeout(function () { forceVisible(d); measure(); }, 2000);
-      }, 60);
+        setTimeout(function () { forceVisible(d); applyHeight(d); }, 800);
+        setTimeout(function () { forceVisible(d); applyHeight(d); }, 2000);
+      });
     }
 
     function run() {
