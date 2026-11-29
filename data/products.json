@@ -34,6 +34,14 @@
         {
           "label": "查看详情",
           "url": ""
+        },
+        {
+          "label": "下载Windows版",
+          "url": "https://github.com/zhouzhoukjsh/comtimekeeper/releases/download/V1.0.0/comtimekeeper_1.0.0.exe"
+        },
+        {
+          "label": "下载Linux(Debian)版",
+          "url": "https://github.com/zhouzhoukjsh/comtimekeeper/releases/download/V1.0.0/comtimekeeper_1.0.0.deb"
         }
       ]
     }
