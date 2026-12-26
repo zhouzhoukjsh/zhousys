@@ -27,6 +27,26 @@
   img{display:block;max-width:100%}
   .wrap{width:min(1200px,90vw);margin:0 auto}
 
+  /* 顶栏 */
+  .topbar{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(180%) blur(18px);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);
+    border-bottom:1px solid rgba(14,31,26,.09);
+  }
+  .topbar__inner{
+    width:min(1200px,92vw);margin:0 auto;
+    height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .topbar__brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .topbar__logo{width:32px;height:32px}
+  .topbar__name{font-size:16px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
+  .topbar__right{display:flex;align-items:center;gap:18px}
+  .topbar__link{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .topbar__link:hover{color:var(--ink)}
+  .topbar .btn{padding:8px 18px;font-size:14px}
+
   /* 首屏：程序名称 + 留白 + 居中巨型标题 + 大幅产品图 */
   .hero{
     min-height:100vh;
@@ -224,6 +244,12 @@
   .reveal.visible{opacity:1;transform:none}
 
   @media (max-width:820px){
+    .topbar__inner{height:56px;width:94vw;gap:10px}
+    .topbar__logo{width:28px;height:28px}
+    .topbar__name{font-size:14px}
+    .topbar__right{gap:10px}
+    .topbar__link{font-size:13px}
+    .topbar .btn{padding:7px 12px;font-size:12px}
     .hero{min-height:auto;padding-top:72px}
     .hero .device{width:100%}
     .numbers .grid,.float-points,.duo .grid{grid-template-columns:1fr}
@@ -242,7 +268,21 @@
 </head>
 <body>
 
-<section class="hero">
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__brand" href="#overview">
+      <img class="topbar__logo" src="assets/56-app-icon.png" alt="应用图标">
+      <span class="topbar__name">自律使用电脑</span>
+    </a>
+    <div class="topbar__right">
+      <a class="topbar__link" href="#overview">概述页</a>
+      <a class="btn btn--primary" href="https://github.com/zhouzhoukjsh/comtimekeeper/releases" target="_blank" rel="noopener">前往下载</a>
+      <a class="btn btn--ghost-dark" href="https://github.com/zhouzhoukjsh/comtimekeeper" target="_blank" rel="noopener">GitHub 仓库</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="overview">
   <img class="mark reveal" src="assets/56-app-icon.png" alt="应用图标">
   <div class="brand reveal">自律使用电脑</div>
   <h1 class="reveal">把注意力，<br><span>还给自己。</span></h1>
