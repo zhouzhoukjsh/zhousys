@@ -59,6 +59,29 @@
     color:var(--muted);
     letter-spacing:.06em;
   }
+  .hero .actions{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:clamp(28px,3.6vh,42px);
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 26px;
+    border-radius:980px;
+    border:1px solid transparent;
+    font-size:16px;
+    font-weight:500;
+    text-decoration:none;
+    transition:background .25s ease,border-color .25s ease,transform .25s ease;
+  }
+  .btn--primary{background:var(--green);color:#fff}
+  .btn--primary:hover{background:#008f5e;transform:translateY(-1px)}
+  .btn--ghost-dark{border-color:rgba(14,31,26,.32);color:var(--ink);background:transparent}
+  .btn--ghost-dark:hover{border-color:var(--ink);transform:translateY(-1px)}
   .hero .device{
     width:min(1180px,92vw);
     margin-top:clamp(40px,5.5vh,66px);
@@ -224,6 +247,10 @@
   <div class="brand reveal">自律使用电脑</div>
   <h1 class="reveal">把注意力，<br><span>还给自己。</span></h1>
   <p class="lede reveal">番茄专注、时间控制、长专注锁机<br>从管住每一次打开开始</p>
+  <div class="actions reveal">
+    <a class="btn btn--primary" href="https://github.com/zhouzhoukjsh/comtimekeeper/releases" target="_blank" rel="noopener">前往下载</a>
+    <a class="btn btn--ghost-dark" href="https://github.com/zhouzhoukjsh/comtimekeeper" target="_blank" rel="noopener">GitHub 仓库</a>
+  </div>
   <div class="device reveal">
     <img src="assets/57-main-renamed.png" alt="应用主界面">
   </div>
