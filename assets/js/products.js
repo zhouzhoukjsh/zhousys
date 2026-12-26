@@ -327,8 +327,9 @@
       return hit;
     }
 
-    function raf2(fn) {
-      requestAnimationFrame(function () { requestAnimationFrame(fn); });
+    // 不用 requestAnimationFrame：后台标签 / 无头环境里它会被节流甚至不触发
+    function afterLayout(fn) {
+      setTimeout(fn, 60);
     }
 
     function applyHeight(d) {
@@ -352,7 +353,7 @@
       unfreeze(d);
       frame.style.height = vh + 'px';
 
-      raf2(function () {
+      afterLayout(function () {
         var hit = 0;
         try { hit = freezeViewport(d, vh); } catch (e) { /* 忽略 */ }
 
