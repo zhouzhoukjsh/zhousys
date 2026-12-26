@@ -285,6 +285,8 @@
     $('coverPreview').style.display = 'none';
     $('coverPreview').removeAttribute('src');
     renderBtnRows(null);
+    $('pShowHome').checked = true;
+    $('pShowList').checked = true;
     state.editingProduct = null;
     $('addBtn').textContent = '发布产品';
     $('cancelPBtn').hidden = true;
@@ -300,6 +302,8 @@
     $('pDir').value = '';
     $('pPage').value = '';
     renderBtnRows(item.buttons || null);
+    $('pShowHome').checked = item.showHome !== false;
+    $('pShowList').checked = item.showList !== false;
 
     var img = $('coverPreview');
     if (item.cover) {
@@ -366,6 +370,8 @@
     newItem.title = title;
     newItem.date = date;
     newItem.buttons = collectButtons();
+    newItem.showHome = $('pShowHome').checked;
+    newItem.showList = $('pShowList').checked;
 
     var changes = [];
     var oldCover = editing ? (editing.cover || '') : '';

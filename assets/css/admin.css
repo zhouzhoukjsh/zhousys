@@ -275,3 +275,23 @@
 }
 
 .admin-item-actions { display: flex; gap: 8px; flex: none; }
+
+/* ---------- 显示位置开关 ---------- */
+.chk-row { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chk input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}

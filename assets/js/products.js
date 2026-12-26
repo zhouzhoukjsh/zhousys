@@ -79,8 +79,10 @@
 
   /* ---------------- 主页 ---------------- */
   function renderHome(products, news) {
-    if (products && products.length) {
-      var sorted = sortDesc(products);   // 发布时间越晚越靠前
+    var onHome = (products || []).filter(function (p) { return p.showHome !== false; });
+
+    if (onHome.length) {
+      var sorted = sortDesc(onHome);   // 发布时间越晚越靠前
       var first = sorted[0];              // 1 → 首屏
       var second = sorted[1] || null;     // 2 → 大图位
       var rest = sorted.slice(2);         // 3 之后 → 卡片
@@ -225,6 +227,59 @@
       a.appendChild(main);
       a.appendChild(time);
       li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------------- 产品列表页 ---------------- */
+  function renderProductList(products) {
+    var ul = document.getElementById('productList');
+    if (!ul) return;
+
+    var list = sortDesc((products || []).filter(function (p) { return p.showList !== false; }));
+
+    ul.innerHTML = '';
+
+    if (!list.length) {
+      var empty = document.createElement('li');
+      empty.className = 'plist__empty';
+      empty.textContent = '暂无';
+      ul.appendChild(empty);
+      return;
+    }
+
+    list.forEach(function (it) {
+      var li = document.createElement('li');
+      li.className = 'plist__row';
+
+      /* 图标（用封面） */
+      var icon = document.createElement('img');
+      icon.className = 'plist__icon';
+      icon.src = it.cover || '';
+      icon.alt = '';
+      li.appendChild(icon);
+
+      /* 名称 + 日期 */
+      var main = document.createElement('div');
+      main.className = 'plist__main';
+
+      var name = document.createElement('h3');
+      name.className = 'plist__name';
+      name.textContent = it.title || '暂无';
+
+      var date = document.createElement('p');
+      date.className = 'plist__date';
+      date.textContent = it.date || '';
+
+      main.appendChild(name);
+      main.appendChild(date);
+      li.appendChild(main);
+
+      /* 操作（产品配置的按钮） */
+      var acts = buildButtons(it, 'light');
+      acts.className = 'plist__actions';
+      li.appendChild(acts);
+
       ul.appendChild(li);
     });
   }
@@ -475,6 +530,11 @@
 
     if (page === 'news') {
       loadJSON(DATA_NEWS).then(function (items) { renderDetail(items, 'news'); });
+      return;
+    }
+
+    if (page === 'products') {
+      loadJSON(DATA_PRODUCTS).then(renderProductList);
       return;
     }
 
