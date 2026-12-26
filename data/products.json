@@ -10,7 +10,15 @@
         "products/1795355054753/index.html",
         "products/1795355054753/.workbuddy/memory/2026-11-22.md",
         "products/1795355054753/assets/zhousys-cover.png"
-      ]
+      ],
+      "buttons": [
+        {
+          "label": "查看详情",
+          "url": ""
+        }
+      ],
+      "showHome": true,
+      "showList": false
     },
     {
       "id": 1795867745467,
