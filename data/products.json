@@ -61,6 +61,35 @@
         "products/1798349241887/assets/05-stats.png",
         "products/1798349241887/assets/56-app-icon.png"
       ]
+    },
+    {
+      "id": 1798368329215,
+      "title": "手表番茄",
+      "date": "2026-12-27",
+      "buttons": [
+        {
+          "label": "查看详情",
+          "url": ""
+        },
+        {
+          "label": "前往下载",
+          "url": "https://github.com/zhouzhoukjsh/watchpomo/releases"
+        }
+      ],
+      "showHome": true,
+      "showList": true,
+      "cover": "images/covers/1798368329215.png",
+      "page": "products/1798368329215/index.html",
+      "files": [
+        "products/1798368329215/index.html",
+        "products/1798368329215/assets/sleep-screen.png",
+        "products/1798368329215/assets/timer-ready.png",
+        "products/1798368329215/assets/timer-running.png",
+        "products/1798368329215/assets/wheel-duration.png",
+        "products/1798368329215/assets/stats.png",
+        "products/1798368329215/assets/icon.png",
+        "products/1798368329215/assets/rotate.png"
+      ]
     }
   ]
 }
