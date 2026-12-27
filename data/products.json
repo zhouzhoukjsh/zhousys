@@ -31,6 +31,36 @@
       ],
       "showHome": true,
       "showList": true
+    },
+    {
+      "id": 1798349241887,
+      "title": "自律使用手机",
+      "date": "2026-12-27",
+      "buttons": [
+        {
+          "label": "查看详情",
+          "url": ""
+        },
+        {
+          "label": "前往下载",
+          "url": "https://github.com/zhouzhoukjsh/mobtimekeeper/releases"
+        }
+      ],
+      "showHome": true,
+      "showList": true,
+      "cover": "images/covers/1798349241887.png",
+      "page": "products/1798349241887/index.html",
+      "files": [
+        "products/1798349241887/index.html",
+        "products/1798349241887/assets/39-countup-end.png",
+        "products/1798349241887/assets/36-float-large.png",
+        "products/1798349241887/assets/23-lock.png",
+        "products/1798349241887/assets/57-main-renamed.png",
+        "products/1798349241887/assets/09-pomo-single.png",
+        "products/1798349241887/assets/02-supervise-play.png",
+        "products/1798349241887/assets/05-stats.png",
+        "products/1798349241887/assets/56-app-icon.png"
+      ]
     }
   ]
 }
