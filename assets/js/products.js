@@ -164,9 +164,12 @@
           grid.appendChild(empty);
         } else {
           rest.forEach(function (it) {
-            var a = document.createElement('a');
-            a.className = 'tile tile--link';
-            a.href = productUrl(it);
+            var card = document.createElement('article');
+            card.className = 'tile tile--card';
+
+            var link = document.createElement('a');
+            link.className = 'tile__link';
+            link.href = productUrl(it);
 
             var h3 = document.createElement('h3');
             h3.className = 'tile__title';
@@ -181,9 +184,16 @@
             img.alt = it.title || '';
 
             media.appendChild(img);
-            a.appendChild(h3);
-            a.appendChild(media);
-            grid.appendChild(a);
+            link.appendChild(h3);
+            link.appendChild(media);
+            card.appendChild(link);
+
+            // 卡片底部也放这组按钮
+            if (it.buttons && it.buttons.length) {
+              card.appendChild(buildButtons(it, 'light'));
+            }
+
+            grid.appendChild(card);
           });
         }
       }

@@ -438,6 +438,7 @@ ul, ol { list-style: none; }
   justify-content: center;
   margin-top: 18px;
   gap: 10px 20px;
+  margin-bottom: clamp(24px, 2.6vw, 36px);
 }
 .tile .btn { font-size: 15px; }
 .tile__media {
@@ -448,6 +449,8 @@ ul, ol { list-style: none; }
 .tile__media.ph { aspect-ratio: 16 / 10; }
 
 /* 卡片链接态（由产品数据渲染时使用） */
+.tile--card { display: flex; flex-direction: column; }
+.tile__link { display: block; color: inherit; flex: 1; }
 .tile--link { display: block; color: inherit; }
 .tile__img {
   width: 100%;
@@ -456,7 +459,8 @@ ul, ol { list-style: none; }
   display: block;
   transition: transform 0.7s var(--ease);
 }
-.tile--link:hover .tile__img { transform: scale(1.035); }
+.tile--link:hover .tile__img,
+.tile__link:hover .tile__img { transform: scale(1.035); }
 
 .tiles__empty {
   grid-column: 1 / -1;
