@@ -90,6 +90,38 @@
         "products/1798368329215/assets/icon.png",
         "products/1798368329215/assets/rotate.png"
       ]
+    },
+    {
+      "id": 1798806231040,
+      "title": "作业批改",
+      "date": "2027-01-02",
+      "buttons": [
+        {
+          "label": "查看详情",
+          "url": ""
+        },
+        {
+          "label": "前往下载",
+          "url": "https://github.com/zhouzhoukjsh/homeworkgrader/releases"
+        }
+      ],
+      "showHome": true,
+      "showList": true,
+      "cover": "images/covers/1798806231040.png",
+      "page": "products/1798806231040/index.html",
+      "files": [
+        "products/1798806231040/index.html",
+        "products/1798806231040/assets/phone-main.png",
+        "products/1798806231040/assets/phone-process.png",
+        "products/1798806231040/assets/real.png",
+        "products/1798806231040/assets/main.png",
+        "products/1798806231040/assets/batch.png",
+        "products/1798806231040/assets/phone-pick.png",
+        "products/1798806231040/assets/zoom.png",
+        "products/1798806231040/assets/recheck.png",
+        "products/1798806231040/assets/icon.png",
+        "products/1798806231040/assets/process.png"
+      ]
     }
   ]
 }
